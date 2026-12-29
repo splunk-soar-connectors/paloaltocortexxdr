@@ -88,14 +88,20 @@ class TestConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    ), None
 
                 parameter = int(parameter)
             except:
-                return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                ), None
 
             if parameter < 0:
-                return action_result.set_status(phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -104,7 +110,10 @@ class TestConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -143,7 +152,9 @@ class TestConnector(BaseConnector):
 
         # You should process the error returned in the json
         error_message = r.text.replace("{", "{{").replace("}", "}}")
-        message = f"Error from server. Status Code: {r.status_code} Data from server: {error_message}"
+        message = (
+            f"Error from server. Status Code: {r.status_code} Data from server: {error_message}"
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -185,7 +196,9 @@ class TestConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._base_url}{endpoint}"
@@ -196,10 +209,14 @@ class TestConnector(BaseConnector):
             error_message = f"Error connecting to server. Invalid URL {url}"
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.ConnectionError:
-            error_message = f"Error connecting to server. Connection Refused from the Server for {url}"
+            error_message = (
+                f"Error connecting to server. Connection Refused from the Server for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidSchema:
-            error_message = f"Error connecting to server. No connection adapters were found for {url}"
+            error_message = (
+                f"Error connecting to server. No connection adapters were found for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -243,7 +260,10 @@ class TestConnector(BaseConnector):
             filters = []
             obj["field"] = "creation_time"
             obj["operator"] = "gte"
-            obj["value"] = self._state.get("last_incident", int((datetime.now(timezone.utc) - timedelta(days=7)).timestamp() * 1000))
+            obj["value"] = self._state.get(
+                "last_incident",
+                int((datetime.now(timezone.utc) - timedelta(days=7)).timestamp() * 1000),
+            )
             filters.append(obj)
             request_data["filters"] = filters
             sort["field"] = "creation_time"
@@ -253,7 +273,9 @@ class TestConnector(BaseConnector):
 
             # make rest call
             headers = self.authenticationHeaders()
-            ret_val, response = self._make_rest_call("/incidents/get_incidents/", action_result, headers=headers, json=parameters)
+            ret_val, response = self._make_rest_call(
+                "/incidents/get_incidents/", action_result, headers=headers, json=parameters
+            )
 
             if phantom.is_fail(ret_val):
                 # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -292,7 +314,9 @@ class TestConnector(BaseConnector):
             if status == phantom.APP_ERROR:
                 self.debug_print(f"Failed to store: {message}")
                 self.debug_print(f"stat/msg {status}/{message}")
-                return action_result.set_status(phantom.APP_ERROR, f"Container creation failed: {message}")
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Container creation failed: {message}"
+                )
 
         # Return success
         self.save_progress(f"{polled_count} incident(s) polled")
@@ -307,7 +331,9 @@ class TestConnector(BaseConnector):
         # make rest call
         headers = self.authenticationHeaders()
         parameters = {}
-        ret_val, _response = self._make_rest_call("/endpoints/get_endpoints/", action_result, headers=headers, json=parameters)
+        ret_val, _response = self._make_rest_call(
+            "/endpoints/get_endpoints/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -330,7 +356,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/get_endpoints/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/get_endpoints/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -372,7 +400,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/get_policy/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/get_policy/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -416,7 +446,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/actions/get_action_status/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/actions/get_action_status/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -473,14 +505,18 @@ class TestConnector(BaseConnector):
             macos.append(files_macos)
             files["macos"] = macos
         if not files:
-            return action_result.set_status(phantom.APP_ERROR, "Please provide at least one file path")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Please provide at least one file path"
+            )
         request_data["files"] = files
         parameters["request_data"] = request_data
         self.save_progress(f"Request JSON: {parameters}")
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/file_retrieval/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/file_retrieval/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -524,7 +560,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/actions/file_retrieval_details/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/actions/file_retrieval_details/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -574,7 +612,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/quarantine/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/quarantine/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -616,7 +656,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/restore/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/restore/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -657,7 +699,9 @@ class TestConnector(BaseConnector):
             request_data["comment"] = comment
         if incident_id:
             # Validate 'incident_id' action parameter
-            ret_val, incident_id = self._validate_integer(action_result, incident_id, INCIDENTID_ACTION_PARAM)
+            ret_val, incident_id = self._validate_integer(
+                action_result, incident_id, INCIDENTID_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["incident_id"] = str(incident_id)
@@ -667,7 +711,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/hash_exceptions/blocklist/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/hash_exceptions/blocklist/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -707,7 +753,9 @@ class TestConnector(BaseConnector):
             request_data["comment"] = comment
         if incident_id:
             # Validate 'incident_id' action parameter
-            ret_val, incident_id = self._validate_integer(action_result, incident_id, INCIDENTID_ACTION_PARAM)
+            ret_val, incident_id = self._validate_integer(
+                action_result, incident_id, INCIDENTID_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["incident_id"] = str(incident_id)
@@ -717,7 +765,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/hash_exceptions/allowlist/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/hash_exceptions/allowlist/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -756,7 +806,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/isolate/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/isolate/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -796,7 +848,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/unisolate/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/unisolate/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -864,7 +918,9 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             if first_seen:
                 # Validate 'first_seen' action parameter
-                ret_val, first_seen = self._validate_integer(action_result, first_seen, FIRSTSEEN_ACTION_PARAM)
+                ret_val, first_seen = self._validate_integer(
+                    action_result, first_seen, FIRSTSEEN_ACTION_PARAM
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
                 obj = {}
@@ -874,7 +930,9 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             if last_seen:
                 # Validate 'last_seen' action parameter
-                ret_val, last_seen = self._validate_integer(action_result, last_seen, LASTSEEN_ACTION_PARAM)
+                ret_val, last_seen = self._validate_integer(
+                    action_result, last_seen, LASTSEEN_ACTION_PARAM
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
                 obj = {}
@@ -908,7 +966,9 @@ class TestConnector(BaseConnector):
                     obj["value"] = temp
                     filters.append(obj)
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM)
+                    )
             if alias:
                 aliases = []
                 obj = {}
@@ -951,9 +1011,13 @@ class TestConnector(BaseConnector):
                     obj["value"] = status
                     filters.append(obj)
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM)
+                    )
             if not filters:
-                return action_result.set_status(phantom.APP_ERROR, "Please provide at least one filter criterion")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Please provide at least one filter criterion"
+                )
             request_data["filters"] = filters
 
         parameters["request_data"] = request_data
@@ -961,7 +1025,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/scan/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/scan/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -1030,7 +1096,9 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             if first_seen:
                 # Validate 'first_seen' action parameter
-                ret_val, first_seen = self._validate_integer(action_result, first_seen, FIRSTSEEN_ACTION_PARAM)
+                ret_val, first_seen = self._validate_integer(
+                    action_result, first_seen, FIRSTSEEN_ACTION_PARAM
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
                 obj = {}
@@ -1040,7 +1108,9 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             if last_seen:
                 # Validate 'last_seen' action parameter
-                ret_val, last_seen = self._validate_integer(action_result, last_seen, LASTSEEN_ACTION_PARAM)
+                ret_val, last_seen = self._validate_integer(
+                    action_result, last_seen, LASTSEEN_ACTION_PARAM
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
                 obj = {}
@@ -1074,7 +1144,9 @@ class TestConnector(BaseConnector):
                     obj["value"] = temp
                     filters.append(obj)
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM)
+                    )
             if alias:
                 aliases = []
                 obj = {}
@@ -1117,9 +1189,13 @@ class TestConnector(BaseConnector):
                     obj["value"] = status
                     filters.append(obj)
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM)
+                    )
             if not filters:
-                return action_result.set_status(phantom.APP_ERROR, "Please provide at least one filter criterion")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Please provide at least one filter criterion"
+                )
             request_data["filters"] = filters
 
         parameters["request_data"] = request_data
@@ -1127,7 +1203,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/endpoints/abort_scan/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/endpoints/abort_scan/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -1177,7 +1255,9 @@ class TestConnector(BaseConnector):
         filters = []
         if modification_time:
             # Validate 'modification_time' action parameter
-            ret_val, modification_time = self._validate_integer(action_result, modification_time, MODIFICATIONTIME_ACTION_PARAM)
+            ret_val, modification_time = self._validate_integer(
+                action_result, modification_time, MODIFICATIONTIME_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             obj = {}
@@ -1187,7 +1267,9 @@ class TestConnector(BaseConnector):
             filters.append(obj)
         if creation_time:
             # Validate 'creation_time' action parameter
-            ret_val, creation_time = self._validate_integer(action_result, creation_time, CREATIONTIME_ACTION_PARAM)
+            ret_val, creation_time = self._validate_integer(
+                action_result, creation_time, CREATIONTIME_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             obj = {}
@@ -1197,7 +1279,9 @@ class TestConnector(BaseConnector):
             filters.append(obj)
         if incident_id:
             # Validate 'incident_id' action parameter
-            ret_val, incident_id = self._validate_integer(action_result, incident_id, INCIDENTID_ACTION_PARAM)
+            ret_val, incident_id = self._validate_integer(
+                action_result, incident_id, INCIDENTID_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             incidents = []
@@ -1238,18 +1322,24 @@ class TestConnector(BaseConnector):
                 obj["value"] = status
                 filters.append(obj)
             else:
-                return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=STATUS_ACTION_PARAM))
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=STATUS_ACTION_PARAM)
+                )
         if filters:
             request_data["filters"] = filters
         if search_from:
             # Validate 'search_from' action parameter
-            ret_val, search_from = self._validate_integer(action_result, search_from, SEARCHFROM_ACTION_PARAM)
+            ret_val, search_from = self._validate_integer(
+                action_result, search_from, SEARCHFROM_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["search_from"] = search_from
         if search_to:
             # Validate 'search_to' action parameter
-            ret_val, search_to = self._validate_integer(action_result, search_to, SEARCHTO_ACTION_PARAM)
+            ret_val, search_to = self._validate_integer(
+                action_result, search_to, SEARCHTO_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["search_to"] = search_to
@@ -1262,15 +1352,21 @@ class TestConnector(BaseConnector):
                     sorting["keyword"] = sort_order
                     request_data["sort"] = sorting
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM)
+                    )
             else:
-                return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM))
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM)
+                )
         parameters["request_data"] = request_data
         self.save_progress(f"Request JSON: {parameters}")
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/incidents/get_incidents/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/incidents/get_incidents/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -1310,13 +1406,17 @@ class TestConnector(BaseConnector):
 
         request_data, parameters = {}, {}
         # Validate 'incident_id' action parameter
-        ret_val, incident_id = self._validate_integer(action_result, incident_id, INCIDENTID_ACTION_PARAM)
+        ret_val, incident_id = self._validate_integer(
+            action_result, incident_id, INCIDENTID_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         request_data["incident_id"] = str(incident_id)
         if alerts_limit:
             # Validate 'alerts_limit' action parameter
-            ret_val, alerts_limit = self._validate_integer(action_result, alerts_limit, ALERTSLIMIT_ACTION_PARAM)
+            ret_val, alerts_limit = self._validate_integer(
+                action_result, alerts_limit, ALERTSLIMIT_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["alerts_limit"] = alerts_limit
@@ -1325,7 +1425,9 @@ class TestConnector(BaseConnector):
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/incidents/get_incident_extra_data/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/incidents/get_incident_extra_data/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -1373,7 +1475,9 @@ class TestConnector(BaseConnector):
         filters = []
         if alert_id:
             # Validate 'alert_id' action parameter
-            ret_val, alert_id = self._validate_integer(action_result, alert_id, ALERTID_ACTION_PARAM)
+            ret_val, alert_id = self._validate_integer(
+                action_result, alert_id, ALERTID_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             alerts = []
@@ -1402,10 +1506,14 @@ class TestConnector(BaseConnector):
                 obj["value"] = temp
                 filters.append(obj)
             else:
-                return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SEVERITY_ACTION_PARAM))
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SEVERITY_ACTION_PARAM)
+                )
         if creation_time:
             # Validate 'creation_time' action parameter
-            ret_val, creation_time = self._validate_integer(action_result, creation_time, CREATIONTIME_ACTION_PARAM)
+            ret_val, creation_time = self._validate_integer(
+                action_result, creation_time, CREATIONTIME_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             obj = {}
@@ -1417,13 +1525,17 @@ class TestConnector(BaseConnector):
             request_data["filters"] = filters
         if search_from:
             # Validate 'search_from' action parameter
-            ret_val, search_from = self._validate_integer(action_result, search_from, SEARCHFROM_ACTION_PARAM)
+            ret_val, search_from = self._validate_integer(
+                action_result, search_from, SEARCHFROM_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["search_from"] = search_from
         if search_to:
             # Validate 'search_to' action parameter
-            ret_val, search_to = self._validate_integer(action_result, search_to, SEARCHTO_ACTION_PARAM)
+            ret_val, search_to = self._validate_integer(
+                action_result, search_to, SEARCHTO_ACTION_PARAM
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
             request_data["search_to"] = search_to
@@ -1436,15 +1548,21 @@ class TestConnector(BaseConnector):
                     sorting["keyword"] = sort_order
                     request_data["sort"] = sorting
                 else:
-                    return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM))
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM)
+                    )
             else:
-                return action_result.set_status(phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM))
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM)
+                )
         parameters["request_data"] = request_data
         self.save_progress(f"Request JSON: {parameters}")
 
         # make rest call
         headers = self.authenticationHeaders()
-        ret_val, response = self._make_rest_call("/alerts/get_alerts_multi_events/", action_result, headers=headers, json=parameters)
+        ret_val, response = self._make_rest_call(
+            "/alerts/get_alerts_multi_events/", action_result, headers=headers, json=parameters
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -1577,7 +1695,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None

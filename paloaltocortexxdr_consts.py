@@ -15,7 +15,9 @@
 
 # Exception message handling constants
 ERR_CODE_MSG = "Error code unavailable"
-ERR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 PARSE_ERR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
 ERR_PARSING_RESPONSE = "Error occurred while processing the response"
 VALID_VALUE_MSG = "Please provide a valid value in the {key}"
@@ -45,5 +47,14 @@ SEVERITY_ACTION_PARAM = "'severity' action parameter"
 
 # Value Lists
 PLATFORMS_LIST = ["windows", "linux", "macos", "android"]
-SCAN_STATUSES = ["none", "pending", "in_progress", "canceled", "aborted", "pending_cancellation", "success", "error"]
+SCAN_STATUSES = [
+    "none",
+    "pending",
+    "in_progress",
+    "canceled",
+    "aborted",
+    "pending_cancellation",
+    "success",
+    "error",
+]
 SORT_ORDERS = ["asc", "desc"]
