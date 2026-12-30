@@ -29,7 +29,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from paloaltocortexxdr_consts import *
+import paloaltocortexxdr_consts as consts
 
 
 class RetVal(tuple):
@@ -64,23 +64,23 @@ class TestConnector(BaseConnector):
                     err_code = e.args[0]
                     err_msg = e.args[1]
                 elif len(e.args) == 1:
-                    err_code = ERR_CODE_MSG
+                    err_code = consts.ERR_CODE_MSG
                     err_msg = e.args[0]
             else:
-                err_code = ERR_CODE_MSG
-                err_msg = ERR_MSG_UNAVAILABLE
+                err_code = consts.ERR_CODE_MSG
+                err_msg = consts.ERR_MSG_UNAVAILABLE
         except:
-            err_code = ERR_CODE_MSG
-            err_msg = ERR_MSG_UNAVAILABLE
+            err_code = consts.ERR_CODE_MSG
+            err_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
-            if err_code in ERR_CODE_MSG:
+            if err_code in consts.ERR_CODE_MSG:
                 err_text = f"Error Message: {err_msg}"
             else:
                 err_text = f"Error Code: {err_code}. Error Message: {err_msg}"
         except:
-            self.debug_print(PARSE_ERR_MSG)
-            err_text = PARSE_ERR_MSG
+            self.debug_print(consts.PARSE_ERR_MSG)
+            err_text = consts.PARSE_ERR_MSG
 
         return err_text
 
@@ -89,18 +89,18 @@ class TestConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                        phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                     ), None
 
                 parameter = int(parameter)
             except:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.NON_NEGATIVE_INTEGER_MSG.format(key=key)
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -377,7 +377,7 @@ class TestConnector(BaseConnector):
                 summary[f"endpoint_{x + 1}"] = reply[x]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -419,7 +419,7 @@ class TestConnector(BaseConnector):
             summary["policy_name"] = reply["policy_name"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -435,7 +435,9 @@ class TestConnector(BaseConnector):
         # Access action parameters passed in the 'param' dictionary
         action_id = param["action_id"]
         # Validate 'action_id' action parameter
-        ret_val, action_id = self._validate_integer(action_result, action_id, ACTIONID_ACTION_PARAM)
+        ret_val, action_id = self._validate_integer(
+            action_result, action_id, consts.ACTIONID_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -465,7 +467,7 @@ class TestConnector(BaseConnector):
             summary["action_status"] = reply["data"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -533,7 +535,7 @@ class TestConnector(BaseConnector):
             summary["action_id"] = reply["action_id"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -549,7 +551,9 @@ class TestConnector(BaseConnector):
         # Access action parameters passed in the 'param' dictionary
         action_id = param["action_id"]
         # Validate 'action_id' action parameter
-        ret_val, action_id = self._validate_integer(action_result, action_id, ACTIONID_ACTION_PARAM)
+        ret_val, action_id = self._validate_integer(
+            action_result, action_id, consts.ACTIONID_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -579,7 +583,7 @@ class TestConnector(BaseConnector):
             summary["file_url"] = reply["data"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -631,7 +635,7 @@ class TestConnector(BaseConnector):
             summary["action_id"] = reply["action_id"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -675,7 +679,7 @@ class TestConnector(BaseConnector):
             summary["action_id"] = reply["action_id"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -700,7 +704,7 @@ class TestConnector(BaseConnector):
         if incident_id:
             # Validate 'incident_id' action parameter
             ret_val, incident_id = self._validate_integer(
-                action_result, incident_id, INCIDENTID_ACTION_PARAM
+                action_result, incident_id, consts.INCIDENTID_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -729,7 +733,7 @@ class TestConnector(BaseConnector):
             summary["list_updated"] = response["reply"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -754,7 +758,7 @@ class TestConnector(BaseConnector):
         if incident_id:
             # Validate 'incident_id' action parameter
             ret_val, incident_id = self._validate_integer(
-                action_result, incident_id, INCIDENTID_ACTION_PARAM
+                action_result, incident_id, consts.INCIDENTID_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -783,7 +787,7 @@ class TestConnector(BaseConnector):
             summary["list_updated"] = response["reply"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -825,7 +829,7 @@ class TestConnector(BaseConnector):
             summary["action_id"] = reply["action_id"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -867,7 +871,7 @@ class TestConnector(BaseConnector):
             summary["action_id"] = reply["action_id"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -919,7 +923,7 @@ class TestConnector(BaseConnector):
             if first_seen:
                 # Validate 'first_seen' action parameter
                 ret_val, first_seen = self._validate_integer(
-                    action_result, first_seen, FIRSTSEEN_ACTION_PARAM
+                    action_result, first_seen, consts.FIRSTSEEN_ACTION_PARAM
                 )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
@@ -931,7 +935,7 @@ class TestConnector(BaseConnector):
             if last_seen:
                 # Validate 'last_seen' action parameter
                 ret_val, last_seen = self._validate_integer(
-                    action_result, last_seen, LASTSEEN_ACTION_PARAM
+                    action_result, last_seen, consts.LASTSEEN_ACTION_PARAM
                 )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
@@ -957,7 +961,7 @@ class TestConnector(BaseConnector):
                 obj["value"] = groups
                 filters.append(obj)
             if platform:
-                if any(value == platform for value in PLATFORMS_LIST):
+                if any(value == platform for value in consts.PLATFORMS_LIST):
                     temp = []
                     obj = {}
                     temp.append(platform)
@@ -967,7 +971,8 @@ class TestConnector(BaseConnector):
                     filters.append(obj)
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.PLATFORM_ACTION_PARAM),
                     )
             if alias:
                 aliases = []
@@ -1002,7 +1007,7 @@ class TestConnector(BaseConnector):
                 obj["value"] = hostnames
                 filters.append(obj)
             if scan_status:
-                if any(value == scan_status for value in SCAN_STATUSES):
+                if any(value == scan_status for value in consts.SCAN_STATUSES):
                     status = []
                     obj = {}
                     status.append(scan_status)
@@ -1012,7 +1017,8 @@ class TestConnector(BaseConnector):
                     filters.append(obj)
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.SCANSTATUS_ACTION_PARAM),
                     )
             if not filters:
                 return action_result.set_status(
@@ -1045,7 +1051,7 @@ class TestConnector(BaseConnector):
             summary["endpoint_scanning"] = reply["endpoints_count"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -1097,7 +1103,7 @@ class TestConnector(BaseConnector):
             if first_seen:
                 # Validate 'first_seen' action parameter
                 ret_val, first_seen = self._validate_integer(
-                    action_result, first_seen, FIRSTSEEN_ACTION_PARAM
+                    action_result, first_seen, consts.FIRSTSEEN_ACTION_PARAM
                 )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
@@ -1109,7 +1115,7 @@ class TestConnector(BaseConnector):
             if last_seen:
                 # Validate 'last_seen' action parameter
                 ret_val, last_seen = self._validate_integer(
-                    action_result, last_seen, LASTSEEN_ACTION_PARAM
+                    action_result, last_seen, consts.LASTSEEN_ACTION_PARAM
                 )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
@@ -1135,7 +1141,7 @@ class TestConnector(BaseConnector):
                 obj["value"] = groups
                 filters.append(obj)
             if platform:
-                if any(value == platform for value in PLATFORMS_LIST):
+                if any(value == platform for value in consts.PLATFORMS_LIST):
                     temp = []
                     obj = {}
                     temp.append(platform)
@@ -1145,7 +1151,8 @@ class TestConnector(BaseConnector):
                     filters.append(obj)
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=PLATFORM_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.PLATFORM_ACTION_PARAM),
                     )
             if alias:
                 aliases = []
@@ -1180,7 +1187,7 @@ class TestConnector(BaseConnector):
                 obj["value"] = hostnames
                 filters.append(obj)
             if scan_status:
-                if any(value == scan_status for value in SCAN_STATUSES):
+                if any(value == scan_status for value in consts.SCAN_STATUSES):
                     status = []
                     obj = {}
                     status.append(scan_status)
@@ -1190,7 +1197,8 @@ class TestConnector(BaseConnector):
                     filters.append(obj)
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SCANSTATUS_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.SCANSTATUS_ACTION_PARAM),
                     )
             if not filters:
                 return action_result.set_status(
@@ -1223,7 +1231,7 @@ class TestConnector(BaseConnector):
             summary["endpoint_cancelling"] = reply["endpoints_count"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -1256,7 +1264,7 @@ class TestConnector(BaseConnector):
         if modification_time:
             # Validate 'modification_time' action parameter
             ret_val, modification_time = self._validate_integer(
-                action_result, modification_time, MODIFICATIONTIME_ACTION_PARAM
+                action_result, modification_time, consts.MODIFICATIONTIME_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1268,7 +1276,7 @@ class TestConnector(BaseConnector):
         if creation_time:
             # Validate 'creation_time' action parameter
             ret_val, creation_time = self._validate_integer(
-                action_result, creation_time, CREATIONTIME_ACTION_PARAM
+                action_result, creation_time, consts.CREATIONTIME_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1280,7 +1288,7 @@ class TestConnector(BaseConnector):
         if incident_id:
             # Validate 'incident_id' action parameter
             ret_val, incident_id = self._validate_integer(
-                action_result, incident_id, INCIDENTID_ACTION_PARAM
+                action_result, incident_id, consts.INCIDENTID_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1323,14 +1331,14 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             else:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=STATUS_ACTION_PARAM)
+                    phantom.APP_ERROR, consts.VALID_VALUE_MSG.format(key=consts.STATUS_ACTION_PARAM)
                 )
         if filters:
             request_data["filters"] = filters
         if search_from:
             # Validate 'search_from' action parameter
             ret_val, search_from = self._validate_integer(
-                action_result, search_from, SEARCHFROM_ACTION_PARAM
+                action_result, search_from, consts.SEARCHFROM_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1338,7 +1346,7 @@ class TestConnector(BaseConnector):
         if search_to:
             # Validate 'search_to' action parameter
             ret_val, search_to = self._validate_integer(
-                action_result, search_to, SEARCHTO_ACTION_PARAM
+                action_result, search_to, consts.SEARCHTO_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1346,18 +1354,20 @@ class TestConnector(BaseConnector):
         if sort:
             fields = ["modification_time", "creation_time"]
             if any(value == sort_field for value in fields):
-                if any(value == sort_order for value in SORT_ORDERS):
+                if any(value == sort_order for value in consts.SORT_ORDERS):
                     sorting = {}
                     sorting["field"] = sort_field
                     sorting["keyword"] = sort_order
                     request_data["sort"] = sorting
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.SORTORDER_ACTION_PARAM),
                     )
             else:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM)
+                    phantom.APP_ERROR,
+                    consts.VALID_VALUE_MSG.format(key=consts.SORTFIELD_ACTION_PARAM),
                 )
         parameters["request_data"] = request_data
         self.save_progress(f"Request JSON: {parameters}")
@@ -1387,7 +1397,7 @@ class TestConnector(BaseConnector):
                 summary[f"result_{x + 1}"] = incidents[x]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -1407,7 +1417,7 @@ class TestConnector(BaseConnector):
         request_data, parameters = {}, {}
         # Validate 'incident_id' action parameter
         ret_val, incident_id = self._validate_integer(
-            action_result, incident_id, INCIDENTID_ACTION_PARAM
+            action_result, incident_id, consts.INCIDENTID_ACTION_PARAM
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -1415,7 +1425,7 @@ class TestConnector(BaseConnector):
         if alerts_limit:
             # Validate 'alerts_limit' action parameter
             ret_val, alerts_limit = self._validate_integer(
-                action_result, alerts_limit, ALERTSLIMIT_ACTION_PARAM
+                action_result, alerts_limit, consts.ALERTSLIMIT_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1447,7 +1457,7 @@ class TestConnector(BaseConnector):
             summary["file_sha256"] = reply["file_sha256"]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
@@ -1476,7 +1486,7 @@ class TestConnector(BaseConnector):
         if alert_id:
             # Validate 'alert_id' action parameter
             ret_val, alert_id = self._validate_integer(
-                action_result, alert_id, ALERTID_ACTION_PARAM
+                action_result, alert_id, consts.ALERTID_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1507,12 +1517,13 @@ class TestConnector(BaseConnector):
                 filters.append(obj)
             else:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SEVERITY_ACTION_PARAM)
+                    phantom.APP_ERROR,
+                    consts.VALID_VALUE_MSG.format(key=consts.SEVERITY_ACTION_PARAM),
                 )
         if creation_time:
             # Validate 'creation_time' action parameter
             ret_val, creation_time = self._validate_integer(
-                action_result, creation_time, CREATIONTIME_ACTION_PARAM
+                action_result, creation_time, consts.CREATIONTIME_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1526,7 +1537,7 @@ class TestConnector(BaseConnector):
         if search_from:
             # Validate 'search_from' action parameter
             ret_val, search_from = self._validate_integer(
-                action_result, search_from, SEARCHFROM_ACTION_PARAM
+                action_result, search_from, consts.SEARCHFROM_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1534,7 +1545,7 @@ class TestConnector(BaseConnector):
         if search_to:
             # Validate 'search_to' action parameter
             ret_val, search_to = self._validate_integer(
-                action_result, search_to, SEARCHTO_ACTION_PARAM
+                action_result, search_to, consts.SEARCHTO_ACTION_PARAM
             )
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -1542,18 +1553,20 @@ class TestConnector(BaseConnector):
         if sort:
             fields = ["severity", "creation_time"]
             if any(value == sort_field for value in fields):
-                if any(value == sort_order for value in SORT_ORDERS):
+                if any(value == sort_order for value in consts.SORT_ORDERS):
                     sorting = {}
                     sorting["field"] = sort_field
                     sorting["keyword"] = sort_order
                     request_data["sort"] = sorting
                 else:
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTORDER_ACTION_PARAM)
+                        phantom.APP_ERROR,
+                        consts.VALID_VALUE_MSG.format(key=consts.SORTORDER_ACTION_PARAM),
                     )
             else:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_VALUE_MSG.format(key=SORTFIELD_ACTION_PARAM)
+                    phantom.APP_ERROR,
+                    consts.VALID_VALUE_MSG.format(key=consts.SORTFIELD_ACTION_PARAM),
                 )
         parameters["request_data"] = request_data
         self.save_progress(f"Request JSON: {parameters}")
@@ -1590,7 +1603,7 @@ class TestConnector(BaseConnector):
                 summary[f"Result {x + 1}"] = alerts[x]
             summary["raw"] = response
         except Exception:
-            self.debug_print(ERR_PARSING_RESPONSE)
+            self.debug_print(consts.ERR_PARSING_RESPONSE)
 
         # Return success, no need to set the message, only the status
         # BaseConnector will create a textual message based off of the summary dictionary
