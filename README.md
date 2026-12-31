@@ -4,7 +4,7 @@ Publisher: Cyberforce Limited <br>
 Connector Version: 1.2.2 <br>
 Product Vendor: Palo Alto <br>
 Product Name: Cortex XDR <br>
-Minimum Product Version: 5.4.0
+Minimum Product Version: 7.0.0
 
 This app integrates with the Palo Alto Cortex XDR
 

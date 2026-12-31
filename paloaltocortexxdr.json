@@ -7,7 +7,7 @@
     "logo": "logo_paloaltocortexxdr.svg",
     "logo_dark": "logo_paloaltocortexxdr_dark.svg",
     "product_name": "Cortex XDR",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "fips_compliant": false,
     "product_version_regex": ".*",
     "publisher": "Cyberforce Limited",
@@ -16,7 +16,7 @@
     "utctime_updated": "2026-07-21T07:06:08.870575Z",
     "package_name": "phantom_paloaltocortexxdr",
     "main_module": "paloaltocortexxdr_connector.py",
-    "min_phantom_version": "5.4.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "api_key": {
