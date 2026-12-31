@@ -1,7 +1,7 @@
 # Palo Alto Cortex XDR
 
 Publisher: Cyberforce Limited <br>
-Connector Version: 1.2.2 <br>
+Connector Version: 1.3.0 <br>
 Product Vendor: Palo Alto <br>
 Product Name: Cortex XDR <br>
 Minimum Product Version: 7.0.0
