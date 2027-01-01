@@ -1,4 +1,4 @@
-# File: paloaltocortexxdr_consts.py
+# This source file is paloaltocortexxdr_consts.py.
 #
 # Copyright (c) Cyberforce Limited, 2021-2026
 #

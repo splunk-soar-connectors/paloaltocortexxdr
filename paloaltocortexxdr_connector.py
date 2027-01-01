@@ -1,4 +1,4 @@
-# File: paloaltocortexxdr_connector.py
+# This source file is paloaltocortexxdr_connector.py.
 #
 # Copyright (c) Cyberforce Limited, 2021-2026
 #
