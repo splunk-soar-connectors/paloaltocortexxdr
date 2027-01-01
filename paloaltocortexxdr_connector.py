@@ -69,7 +69,7 @@ class TestConnector(BaseConnector):
             else:
                 err_code = consts.ERR_CODE_MSG
                 err_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             err_code = consts.ERR_CODE_MSG
             err_msg = consts.ERR_MSG_UNAVAILABLE
 
@@ -78,7 +78,7 @@ class TestConnector(BaseConnector):
                 err_text = f"Error Message: {err_msg}"
             else:
                 err_text = f"Error Code: {err_code}. Error Message: {err_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERR_MSG)
             err_text = consts.PARSE_ERR_MSG
 
@@ -93,7 +93,7 @@ class TestConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
@@ -129,7 +129,7 @@ class TestConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{error_text}\n"
